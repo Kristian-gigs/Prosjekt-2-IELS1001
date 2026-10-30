@@ -30,6 +30,7 @@ class Sensors {
     float battery_percent = 100.0;
     uint32_t lastBatteryUpdate = 0;
 
+    void init();
     void readProximityForward();
     void readDistanceFromLine();
     void simulateBatteryDrain();
