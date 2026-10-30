@@ -1,5 +1,7 @@
 #include <Arduino.h>
+#include <Zumo32U4.h>
 #include "Motor.h"
+#include "Sensors.h"
 #include "Auxiliary.cpp"
 
 
@@ -41,45 +43,37 @@ void loop() {
   switch (state_case2)
   {
     case 0:
-      SensorA();
+      drive();
       break;
     case 1:
-      SensorB();
+      stop();
       break;
     case 2:
-      MotorCase();
+      charge();
+      break;
+    case 3:
+      calibrateLineSensor();
       break;
   }
 }
 
-void SensorA() // HC-SR04 distance sensor
+void drive() // HC-SR04 distance sensor
 {
  
 
 }
 
-void SensorB() // Temp sensor
+void stop() // Temp sensor
 {
   
 }
 
-void MotorCase()
+void charge()
 {
 
 }
 
-float SensorARead() // Reads the connected HC-SR04 module, and calculates distance
+void calibrateLineSensor()
 {
-  float distance, duration;
 
-  digitalWrite(D_TRIG, LOW);
-  delayMicroseconds(2);
-  digitalWrite(D_TRIG, HIGH);
-  delayMicroseconds(10);
-  digitalWrite(D_TRIG, LOW);
-
-  duration = pulseIn(D_ECHO, HIGH);
-  distance = (duration*0.0343)/2;
-
-  return distance;
 }
