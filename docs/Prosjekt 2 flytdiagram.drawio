@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="GRqAXtwojjd-8-9Y8Vgp">
+    <mxGraphModel dx="1022" dy="530" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="xHPB1mTldXyfEHDPIeGY-6" edge="1" parent="1" source="xHPB1mTldXyfEHDPIeGY-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;" target="xHPB1mTldXyfEHDPIeGY-2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xHPB1mTldXyfEHDPIeGY-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Infrastruktur" vertex="1">
+          <mxGeometry height="60" width="120" x="50" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="xHPB1mTldXyfEHDPIeGY-8" edge="1" parent="1" source="xHPB1mTldXyfEHDPIeGY-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;" target="xHPB1mTldXyfEHDPIeGY-7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xHPB1mTldXyfEHDPIeGY-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Funksjoner" vertex="1">
+          <mxGeometry height="60" width="120" x="270" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="xHPB1mTldXyfEHDPIeGY-5" edge="1" parent="1" source="xHPB1mTldXyfEHDPIeGY-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;" target="xHPB1mTldXyfEHDPIeGY-2" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="xHPB1mTldXyfEHDPIeGY-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Autonom robot" vertex="1">
+          <mxGeometry height="60" width="120" x="50" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="xHPB1mTldXyfEHDPIeGY-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Godstransport" vertex="1">
+          <mxGeometry height="60" width="120" x="470" y="170" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
