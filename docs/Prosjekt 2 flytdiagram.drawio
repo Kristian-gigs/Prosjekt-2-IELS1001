@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="Page-1" id="GRqAXtwojjd-8-9Y8Vgp">
-    <mxGraphModel dx="1022" dy="530" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+    <mxGraphModel dx="946" dy="491" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -8,22 +8,50 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="xHPB1mTldXyfEHDPIeGY-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Infrastruktur" vertex="1">
-          <mxGeometry height="60" width="120" x="50" y="210" as="geometry" />
+          <mxGeometry height="60" width="120" x="20" y="80" as="geometry" />
         </mxCell>
         <mxCell id="xHPB1mTldXyfEHDPIeGY-8" edge="1" parent="1" source="xHPB1mTldXyfEHDPIeGY-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;" target="xHPB1mTldXyfEHDPIeGY-7" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="xHPB1mTldXyfEHDPIeGY-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Funksjoner" vertex="1">
-          <mxGeometry height="60" width="120" x="270" y="170" as="geometry" />
+          <mxGeometry height="60" width="120" x="240" y="40" as="geometry" />
         </mxCell>
         <mxCell id="xHPB1mTldXyfEHDPIeGY-5" edge="1" parent="1" source="xHPB1mTldXyfEHDPIeGY-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;" target="xHPB1mTldXyfEHDPIeGY-2" value="">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="xHPB1mTldXyfEHDPIeGY-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Autonom robot" vertex="1">
-          <mxGeometry height="60" width="120" x="50" y="130" as="geometry" />
+          <mxGeometry height="60" width="120" x="20" as="geometry" />
         </mxCell>
         <mxCell id="xHPB1mTldXyfEHDPIeGY-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Godstransport" vertex="1">
-          <mxGeometry height="60" width="120" x="470" y="170" as="geometry" />
+          <mxGeometry height="70" width="120" x="440" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="UKCYnktOat1qHkVufz1W-1" parent="1" style="swimlane;html=1;startSize=20;horizontal=1;resizable=0;fontSize=12;transparentBounds=1;groupPadding=20;containerType=tree;childLayout=%5B%7B%22layout%22%3A%22elkTree%22%2C%22config%22%3A%7B%22elk.direction%22%3A%22DOWN%22%2C%22elk.spacing.nodeNode%22%3A%2240%22%2C%22elk.spacing.edgeNode%22%3A%2220%22%2C%22elk.padding%22%3A%22%5Btop%3D40%2Cleft%3D20%2Cbottom%3D20%2Cright%3D20%5D%22%2C%22corners%22%3A%22rounded%22%2C%22resizeLayoutRoot%22%3Atrue%2C%22resizeNodes%22%3Afalse%7D%7D%5D;" value="Funksjoner" vertex="1">
+          <mxGeometry as="geometry" />
+        </mxCell>
+        <mxCell id="UKCYnktOat1qHkVufz1W-2" parent="UKCYnktOat1qHkVufz1W-1" style="whiteSpace=wrap;html=1;" value="Funksjoner" vertex="1">
+          <mxGeometry height="40" width="100" x="130" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="UKCYnktOat1qHkVufz1W-3" parent="UKCYnktOat1qHkVufz1W-1" style="whiteSpace=wrap;html=1;" value="Child 1" vertex="1">
+          <mxGeometry height="40" width="100" x="60" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="UKCYnktOat1qHkVufz1W-4" parent="UKCYnktOat1qHkVufz1W-1" style="whiteSpace=wrap;html=1;" value="Child 2" vertex="1">
+          <mxGeometry height="40" width="100" x="200" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="UKCYnktOat1qHkVufz1W-5" edge="1" parent="UKCYnktOat1qHkVufz1W-1" source="UKCYnktOat1qHkVufz1W-2" style="html=1;rounded=1;curved=0;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;startSize=6;endSize=6;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;entryX=0.5;entryY=0;edgeStyle=orthogonalEdgeStyle;" target="UKCYnktOat1qHkVufz1W-3" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="180" y="410" />
+              <mxPoint x="110" y="428.68" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="UKCYnktOat1qHkVufz1W-6" edge="1" parent="UKCYnktOat1qHkVufz1W-1" source="UKCYnktOat1qHkVufz1W-2" style="html=1;rounded=1;curved=0;sourcePerimeterSpacing=0;targetPerimeterSpacing=0;startSize=6;endSize=6;defaultLabelBackgroundColor=page;exitX=0.5;exitY=1;entryX=0.5;entryY=0;edgeStyle=orthogonalEdgeStyle;" target="UKCYnktOat1qHkVufz1W-4" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="180" y="410" />
+              <mxPoint x="250" y="428.68" />
+            </Array>
+          </mxGeometry>
         </mxCell>
       </root>
     </mxGraphModel>
