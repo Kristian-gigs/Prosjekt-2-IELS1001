@@ -2,7 +2,7 @@
 #include "Sensors.h"
 
 
-
+Sensors sensors;
 
 
 void setup() {
@@ -10,8 +10,6 @@ void setup() {
 }
 
 void loop() {
-  Sensors sensors;
-  sensors.simulateBatteryDrain(); // Simulate battery drain for testing purposes
 
   switch (current_state)
   {
@@ -33,7 +31,8 @@ void loop() {
 void drive() // HC-SR04 distance sensor
 {
  
-
+  
+  sensors.simulateBatteryDrain();
 }
 
 void stop() // Temp sensor
