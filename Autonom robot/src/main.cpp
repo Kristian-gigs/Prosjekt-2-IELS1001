@@ -1,8 +1,9 @@
 #include "main.h"
+#include "Sensors.h"
 
 
 runningState current_state = runningState::STOPPED;
-
+Sensors sensors;
 
 
 void setup() {
@@ -31,7 +32,8 @@ void loop() {
 void drive() // HC-SR04 distance sensor
 {
  
-
+  
+  sensors.simulateBatteryDrain();
 }
 
 void stop() // Temp sensor

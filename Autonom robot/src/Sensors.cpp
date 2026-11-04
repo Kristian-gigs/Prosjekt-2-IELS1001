@@ -1,3 +1,22 @@
+#include <Zumo32U4.h>
+#include "Sensors.h"
+#include "main.h"
+
+void Sensors::simulateBatteryDrain()
+{
+    battery_percent -= 0.1; // Simulate battery drain by decreasing the battery percentage
+    if (battery_percent < 30.0) {
+        //Robot set to CHARGING
+        Serial.println("Battery low! Switching to CHARGING state.");
+        chargingState();
+    }
+
+}
+
+void chargingState() {
+    current_state = runningState::CHARGING;
+}
+
 #include "Sensors.h"
 
 void Sensors::init()

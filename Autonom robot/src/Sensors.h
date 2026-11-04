@@ -28,6 +28,7 @@ public:
 };
 
 class Sensors {
+    public:
     short proximity_forward = 0;
     short distance_from_line = 0;
     float battery_percent = 100.0;
