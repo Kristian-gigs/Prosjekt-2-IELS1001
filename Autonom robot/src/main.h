@@ -5,7 +5,6 @@
 #include "Auxiliary.cpp"
 
 enum class runningState { DRIVING, STOPPED, CHARGING, CALIBRATING };
-inline runningState current_state = runningState::STOPPED;
 
 FastIntegerEMA distanceFilter; // Exponential moving average object. Used for RAM efficiency.
 

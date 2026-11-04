@@ -1,3 +1,6 @@
+#include <Arduino.h>
+#include <Zumo32U4.h>
+
 class FastIntegerEMA {
 private:
     long emaValue;
@@ -29,10 +32,15 @@ class Sensors {
     short distance_from_line = 0;
     float battery_percent = 100.0;
     uint32_t lastBatteryUpdate = 0;
+    
+    int number_dist_steps = 16;
+    uint16_t dist_highResLevels[16] = {4, 5, 6, 8, 10, 12, 16, 20, 25, 31, 39, 48, 61, 76, 96, 120};
+    Zumo32U4ProximitySensors proxSensors;
+    Zumo32U4LineSensors lineSensors;
 
-    void init();
-    void readProximityForward();
-    void readDistanceFromLine();
-    void simulateBatteryDrain();
-
+    public:
+        void init();
+        void readProximityForward();
+        void readDistanceFromLine();
+        void simulateBatteryDrain();
 };

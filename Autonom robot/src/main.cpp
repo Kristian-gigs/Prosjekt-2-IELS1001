@@ -1,7 +1,7 @@
 #include "main.h"
 
 
-
+runningState current_state = runningState::STOPPED;
 
 
 
