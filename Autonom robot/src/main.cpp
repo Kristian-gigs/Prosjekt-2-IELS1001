@@ -1,5 +1,5 @@
 #include "main.h"
-
+#include "Sensors.h"
 
 
 
@@ -10,6 +10,8 @@ void setup() {
 }
 
 void loop() {
+  Sensors sensors;
+  sensors.simulateBatteryDrain(); // Simulate battery drain for testing purposes
 
   switch (current_state)
   {
