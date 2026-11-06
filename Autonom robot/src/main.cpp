@@ -4,10 +4,11 @@
 
 runningState current_state = runningState::STOPPED;
 Sensors sensors;
-
+Zumo32U4Motors motors;
 
 void setup() {
-  
+  sensors.init();
+  sensors.calibrateLineSensor(motors);
 }
 
 void loop() {
@@ -46,7 +47,4 @@ void charge()
 
 }
 
-void calibrateLineSensor()
-{
 
-}

@@ -1,6 +1,7 @@
 #include <Arduino.h>
 #include <Zumo32U4.h>
 
+
 class FastIntegerEMA {
 private:
     long emaValue;
@@ -41,6 +42,7 @@ class Sensors {
 
     public:
         void init();
+        void calibrateLineSensor(Zumo32U4Motors &motors);
         void readProximityForward();
         void readDistanceFromLine();
         void simulateBatteryDrain();

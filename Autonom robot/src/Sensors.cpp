@@ -1,6 +1,4 @@
-#include <Zumo32U4.h>
 #include "Sensors.h"
-#include "main.h"
 
 void Sensors::simulateBatteryDrain()
 {
@@ -26,6 +24,31 @@ void Sensors::init()
     lineSensors.initFiveSensors();
 }
 
+void Sensors::calibrateLineSensor(Zumo32U4Motors &motors)
+{
+  // To indicate we are in calibration mode, turn on the yellow LED
+  // and print "Line cal" on the display.
+  ledYellow(1);
+  
+
+  delay(1000);
+  for(uint16_t i = 0; i < 350; i++)
+  {
+    if (i > 90 && i <= 250)
+    {
+      motors.setSpeeds(-100, 100);
+    }
+    else
+    {
+      motors.setSpeeds(100, -100);
+    }
+
+    lineSensors.calibrate();
+  }
+  motors.setSpeeds(0, 0);
+
+  ledYellow(0);
+}
 void Sensors::readProximityForward()
 {
 }
