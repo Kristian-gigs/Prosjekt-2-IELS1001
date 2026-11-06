@@ -6,6 +6,7 @@ runningState current_state = runningState::STOPPED;
 
 void setup() {
   sensors.init();
+  btnA.waitForButton();
   sensors.calibrateLineSensor(motors);
 }
 
