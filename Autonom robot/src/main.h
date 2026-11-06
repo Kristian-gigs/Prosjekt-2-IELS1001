@@ -8,6 +8,9 @@
 enum class runningState { DRIVING, STOPPED, CHARGING, CALIBRATING };
 
 FastIntegerEMA distanceFilter; // Exponential moving average object. Used for RAM efficiency.
+Zumo32U4ButtonA btnA;
+Sensors sensors;
+Zumo32U4Motors motors;
 
 void drive();
 void stop();

@@ -2,8 +2,7 @@
 
 
 runningState current_state = runningState::STOPPED;
-Sensors sensors;
-Zumo32U4Motors motors;
+
 
 void setup() {
   sensors.init();
