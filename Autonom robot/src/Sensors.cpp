@@ -8,16 +8,10 @@ void Sensors::simulateBatteryDrain()
     if (battery_percent < 30.0) {
         //Robot set to CHARGING
         Serial.println("Battery low! Switching to CHARGING state.");
-        chargingState();
+        return CHARGING;
     }
 
 }
-
-void chargingState() {
-    current_state = runningState::CHARGING;
-}
-
-#include "Sensors.h"
 
 void Sensors::init()
 {
