@@ -1,3 +1,4 @@
+#pragma once
 #include <Arduino.h>
 #include <Zumo32U4.h>
 #include "Motor.h"
