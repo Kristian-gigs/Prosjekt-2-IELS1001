@@ -5,7 +5,7 @@
 #include "Sensors.h"
 #include "Auxiliary.cpp"
 
-enum class runningState { DRIVING, STOPPED, CHARGING, CALIBRATING };
+enum class runningState { DRIVING, STOPPED, CHARGING};
 
 FastIntegerEMA distanceFilter; // Exponential moving average object. Used for RAM efficiency.
 Zumo32U4ButtonA btnA;
@@ -15,4 +15,3 @@ Zumo32U4Motors motors;
 void drive();
 void stop();
 void charge();
-void calibrateLineSensor();
