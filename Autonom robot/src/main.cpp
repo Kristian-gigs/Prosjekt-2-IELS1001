@@ -1,5 +1,4 @@
 #include "main.h"
-#include "Sensors.h"
 
 
 runningState current_state = runningState::STOPPED;
@@ -12,6 +11,10 @@ void setup() {
 }
 
 void loop() {
+
+  /*if(sensors.simulateBatteryDrain()){
+    Serial.println("Battery low! Switching to CHARGING state.");
+  }*/
 
   switch (current_state)
   {
@@ -34,7 +37,9 @@ void drive() // HC-SR04 distance sensor
 {
  
   
-  sensors.simulateBatteryDrain();
+  if(sensors.simulateBatteryDrain()) {
+    current_state = runningState::CHARGING;
+  }
 }
 
 void stop() // Temp sensor

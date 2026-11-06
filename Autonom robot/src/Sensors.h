@@ -1,3 +1,4 @@
+#pragma once
 #include <Arduino.h>
 #include <Zumo32U4.h>
 
@@ -45,5 +46,5 @@ class Sensors {
         void calibrateLineSensor(Zumo32U4Motors &motors);
         void readProximityForward();
         void readDistanceFromLine();
-        void simulateBatteryDrain();
+        bool simulateBatteryDrain();
 };

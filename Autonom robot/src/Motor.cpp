@@ -1,6 +1,5 @@
 #include <Arduino.h>
 #include "Motor.h"
-
 // Motor functions ////////////////////////////////////////////////////////////////////////////////
 Motor::Motor(int pwmPin, int in1, int in2, int standbyPin)
     : 
