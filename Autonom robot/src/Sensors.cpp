@@ -16,9 +16,9 @@ void Sensors::calibrateLineSensor(Zumo32U4Motors &motors)
   
 
   delay(1000);
-  for(uint16_t i = 0; i < 350; i++)
+  for(uint16_t i = 0; i < 480; i++)
   {
-    if (i > 90 && i <= 250)
+    if (i > 120 && i <= 360)
     {
       motors.setSpeeds(-100, 100);
     }
