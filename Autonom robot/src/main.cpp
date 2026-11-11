@@ -16,6 +16,16 @@ void loop() {
   /*if(sensors.simulateBatteryDrain()){
     Serial.println("Battery low! Switching to CHARGING state.");
   }*/
+  sensors.readProximityForward();
+
+  if (sensors.proximity_forward < 4) 
+  {
+    current_state = runningState::STOPPED;
+  } 
+  else 
+  {
+    current_state = runningState::DRIVING;
+  }
 
   switch (current_state)
   {
@@ -42,7 +52,10 @@ void drive() // HC-SR04 distance sensor
 
 void stop() // Temp sensor
 {
-  
+  motors.setSpeeds(0, 0);
+  display.clear();
+  display.gotoXY(0, 0);
+  display.print("Hindrance!");
 }
 
 void charge()

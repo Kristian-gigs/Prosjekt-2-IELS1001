@@ -1,7 +1,7 @@
 #pragma once
 #include <Arduino.h>
 #include <Zumo32U4.h>
-#include "Motor.h"
+#include <PololuOLED.h>
 #include "Sensors.h"
 #include "Auxiliary.cpp"
 
@@ -11,6 +11,7 @@ FastIntegerEMA distanceFilter; // Exponential moving average object. Used for RA
 Zumo32U4ButtonA btnA;
 Sensors sensors;
 Zumo32U4Motors motors;
+PololuSH1106 display;
 
 void drive();
 void stop();
