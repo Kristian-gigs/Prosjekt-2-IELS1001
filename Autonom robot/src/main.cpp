@@ -43,17 +43,15 @@ void loop() {
 void drive() // HC-SR04 distance sensor
 {
   setSpeed();
-  int16_t speedDifference = sensors.distance_from_line / 4 + 6 * (sensors.distance_from_line - sensors.last_distance_from_line);
 
-
-  double speed_relation = static_cast<double>(sensors.distance_from_line)/static_cast<double>(2000) + static_cast<double>(sensors.last_distance_from_line)/static_cast<double>(2000);
+  double speed_relation = (static_cast<double>(sensors.distance_from_line)/static_cast<double>(2000))/30 + (static_cast<double>(sensors.last_distance_from_line)/static_cast<double>(2000))*6;
 
   int leftspeed = global_speed + global_speed*speed_relation;
   int rightspeed = global_speed - global_speed*speed_relation;
-  leftspeed = constrain(leftspeed, 0, 400);
-  rightspeed = constrain(rightspeed, 0, 400);
+  leftspeed = constrain(leftspeed, 0, global_speed);
+  rightspeed = constrain(rightspeed, 0, global_speed);
   motors.setSpeeds(leftspeed, rightspeed);
-  
+
   sensors.last_distance_from_line = sensors.distance_from_line;
 
   if(sensors.simulateBatteryDrain(0)) {
