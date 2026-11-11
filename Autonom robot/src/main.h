@@ -11,7 +11,8 @@ FastIntegerEMA distanceFilter; // Exponential moving average object. Used for RA
 Zumo32U4ButtonA btnA;
 Sensors sensors;
 Zumo32U4Motors motors;
-PololuSH1106 display;
+int max_speed = 400;
+PololuSH1106 display(1, 30, 0, 17, 13);
 
 void drive();
 void stop();

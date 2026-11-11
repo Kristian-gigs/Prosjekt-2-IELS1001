@@ -33,8 +33,10 @@ class Sensors {
     public:
     short proximity_forward = 0;
     short distance_from_line = 0;
+    short last_distance_from_line = 0;
     float battery_percent = 100.0;
     uint32_t lastBatteryUpdate = 0;
+    unsigned int lineSensVals[5] = {0,0,0,0,0};
     
     int number_dist_steps = 16;
     uint16_t dist_highResLevels[16] = {4, 5, 6, 8, 10, 12, 16, 20, 25, 31, 39, 48, 61, 76, 96, 120};

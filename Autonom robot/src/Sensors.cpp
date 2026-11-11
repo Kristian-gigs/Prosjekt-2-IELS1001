@@ -39,6 +39,8 @@ void Sensors::readProximityForward()
 
 void Sensors::readDistanceFromLine()
 {
+
+  distance_from_line = lineSensors.readLine(lineSensVals) - 2000;
 }
 
 bool Sensors::simulateBatteryDrain()
