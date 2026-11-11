@@ -43,8 +43,8 @@ void Sensors::readDistanceFromLine()
   distance_from_line = lineSensors.readLine(lineSensVals) - 2000;
 }
 
-bool Sensors::simulateBatteryDrain()
+bool Sensors::simulateBatteryDrain(int16_t speed)
 {
-    battery_percent -= 0.1; // Simulate battery drain by decreasing the battery percentage
+    battery_percent -= speed * 0.01; // Simulate battery drain by decreasing the battery percentage
     return battery_percent < 30; // Return true if battery percentage is below 30%    
 }

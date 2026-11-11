@@ -13,11 +13,9 @@ void setup() {
 
 void loop() {
 
-  /*if(sensors.simulateBatteryDrain()){
-    Serial.println("Battery low! Switching to CHARGING state.");
-  }*/
   sensors.readProximityForward();
 
+  Serial.println("Proximity Forward: " + String(sensors.proximity_forward) + ", Distance from Line: " + String(sensors.distance_from_line) + ", Battery Percent: " + String(sensors.battery_percent));
   if (sensors.proximity_forward < 4) 
   {
     current_state = runningState::STOPPED;
@@ -58,7 +56,9 @@ void drive() // HC-SR04 distance sensor
   leftSpeed /= sensors.number_dist_steps*2;
 
   motors.setSpeeds(leftSpeed, rightSpeed);
-  if(sensors.simulateBatteryDrain()) {
+  int16_t avrgSpeed = (leftSpeed + rightSpeed) / 2;
+  Serial.println("Average Speed: " + String(avrgSpeed) + ", Battery Percent: " + String(sensors.battery_percent));
+  if(sensors.simulateBatteryDrain(avrgSpeed)) {
     current_state = runningState::CHARGING;
   }
 }
@@ -66,6 +66,7 @@ void drive() // HC-SR04 distance sensor
 void stop() // Vehicle is stopped
 {
   motors.setSpeeds(0, 0);
+  sensors.battery_percent -= 0.05; //simulate low battery drain
   display.clear();
   display.gotoXY(0, 0);
   display.print("Hindrance!");
@@ -73,7 +74,11 @@ void stop() // Vehicle is stopped
 
 void charge()
 {
-
+  sensors.battery_percent += 0.1; // Simulate battery charging
+  if(sensors.battery_percent >= 100) {
+    sensors.battery_percent = 100; // Cap battery percentage at 100%
+    current_state = runningState::DRIVING; // Switch back to driving state
+  }
 }
 
 
