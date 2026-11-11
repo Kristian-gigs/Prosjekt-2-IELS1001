@@ -35,6 +35,9 @@ void Sensors::calibrateLineSensor(Zumo32U4Motors &motors)
 }
 void Sensors::readProximityForward()
 {
+  proxSensors.read();
+  
+  proximity_forward = number_dist_steps*2 - (proxSensors.countsFrontWithLeftLeds() + proxSensors.countsFrontWithRightLeds());
 }
 
 void Sensors::readDistanceFromLine()
