@@ -49,24 +49,10 @@ void drive() // HC-SR04 distance sensor
   leftSpeed_relative = constrain(leftSpeed_relative, 0, (int16_t)max_speed);
   rightSpeed_relative = constrain(rightSpeed_relative, 0, (int16_t)max_speed);
 
-<<<<<<< HEAD
-  leftSpeed = constrain(leftSpeed, 0, (int16_t)max_speed);
-  rightSpeed = constrain(rightSpeed, 0, (int16_t)max_speed);
-  rightSpeed *= sensors.proximity_forward;
-  leftSpeed *= sensors.proximity_forward;
-  rightSpeed /= sensors.number_dist_steps*2;
-  leftSpeed /= sensors.number_dist_steps*2;
-
-  motors.setSpeeds(leftSpeed, rightSpeed);
-  int16_t avrgSpeed = (leftSpeed + rightSpeed) / 2;
-  Serial.println("Average Speed: " + String(avrgSpeed) + ", Battery Percent: " + String(sensors.battery_percent));
-  if(sensors.simulateBatteryDrain(avrgSpeed)) {
-=======
   double speedRelation = leftSpeed_relative/rightSpeed_relative;
   int leftSpeed = 
   motors.setSpeeds(400*sensors.proximity_forward/sensors.number_dist_steps, (400)*sensors.proximity_forward/sensors.number_dist_steps);
   if(sensors.simulateBatteryDrain()) {
->>>>>>> a4ae2ba0de7b3146bf4c019f04ccf46697d8c195
     current_state = runningState::CHARGING;
   }
 }
