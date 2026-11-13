@@ -42,16 +42,25 @@ void loop() {
 
 void drive() // HC-SR04 distance sensor
 {
-  setSpeed();
+  setSpeed(); // Set the global speed of motors based on distance from objects in front.
 
   // This module below is a PID regulator to try and regulate the motors based on the line posistion.
   // The motor_l and motor_r relationship regulates the turning angle which again controlls the rate of change of lineposition.
   // In the PID regulator we use the ProportionalLineError, Accumulated line error and rate of change of line error
   // to determine what input to give the motors.
+  accumLineErrorCount += 1;
+  
   uint32_t lineErrorMicros = micros();
   lineError = sensors.distance_from_line;
+  int dError = (float)(lineError-lastLineError)/(float)(lineErrorMicros - lastLineErrorMicros);
+  if (accumLineErrorCount > 50)
+  {
+    accumLineError = 0;
+    accumLineErrorCount = 0;
+  }
+
   accumLineError += sensors.distance_from_line*(lineErrorMicros - lastLineErrorMicros);
-  int dError = (lineError-lastLineError)/(lineErrorMicros - lastLineErrorMicros);
+
   lastLineErrorMicros = lineErrorMicros;
   lastLineError = lineError;
   int a = 1;

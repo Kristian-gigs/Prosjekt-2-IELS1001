@@ -18,7 +18,8 @@ PololuSH1106 display(1, 30, 0, 17, 13);
 short lineError;
 short lastLineError;
 uint32_t lastLineErrorMicros;
-int32_t accumLineError;
+int32_t accumLineError = 0;
+short accumLineErrorCount = 0;
 
 void drive();
 void setSpeed();
