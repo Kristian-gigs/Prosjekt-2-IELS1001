@@ -52,9 +52,11 @@ void drive() // HC-SR04 distance sensor
   rightspeed = constrain(rightspeed, 0, global_speed);
   motors.setSpeeds(leftspeed, rightspeed);
 
+  const int16_t averageSpeed = (leftspeed + rightspeed) / 2;
+
   sensors.last_distance_from_line = sensors.distance_from_line;
 
-  if(sensors.simulateBatteryDrain(0)) {
+  if(sensors.simulateBatteryDrain(averageSpeed)) {
     current_state = runningState::CHARGING;
   }
 }
@@ -81,5 +83,3 @@ void charge()
     current_state = runningState::DRIVING; // Switch back to driving state
   }
 }
-
-
