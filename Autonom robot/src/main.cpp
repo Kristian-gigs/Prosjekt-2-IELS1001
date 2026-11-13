@@ -44,15 +44,33 @@ void drive() // HC-SR04 distance sensor
 {
   setSpeed();
 
-  double speed_relation = (static_cast<double>(sensors.distance_from_line)/static_cast<double>(2000))/30 + (static_cast<double>(sensors.last_distance_from_line)/static_cast<double>(2000))*6;
+  // This module below is a PID regulator to try and regulate the motors based on the line posistion.
+  // The motor_l and motor_r relationship regulates the turning angle which again controlls the rate of change of lineposition.
+  // In the PID regulator we use the ProportionalLineError, Accumulated line error and rate of change of line error
+  // to determine what input to give the motors.
+  uint32_t lineErrorMicros = micros();
+  lineError = sensors.distance_from_line;
+  accumLineError += sensors.distance_from_line*(lineErrorMicros - lastLineErrorMicros);
+  int dError = (lineError-lastLineError)/(lineErrorMicros - lastLineErrorMicros);
+  lastLineErrorMicros = lineErrorMicros;
+  lastLineError = lineError;
+  int a = 1;
+  int b = 1;
+  int c = 1;
 
-  int leftspeed = global_speed + global_speed*speed_relation;
-  int rightspeed = global_speed - global_speed*speed_relation;
-  leftspeed = constrain(leftspeed, 0, global_speed);
-  rightspeed = constrain(rightspeed, 0, global_speed);
-  motors.setSpeeds(leftspeed, rightspeed);
 
-  sensors.last_distance_from_line = sensors.distance_from_line;
+  int correction = global_speed*(a*lineError + b*accumLineError + c*dError);
+
+  motors.setSpeeds(global_speed + correction, global_speed - correction);
+  // double speed_relation = (static_cast<double>(sensors.distance_from_line)/static_cast<double>(2000))*(static_cast<double>(sensors.last_distance_from_line)/static_cast<double>(2000))*6;
+
+  // int leftspeed = global_speed + global_speed*speed_relation;
+  // int rightspeed = global_speed - global_speed*speed_relation;
+  // leftspeed = constrain(leftspeed, 0, global_speed);
+  // rightspeed = constrain(rightspeed, 0, global_speed);
+  // motors.setSpeeds(leftspeed, rightspeed);
+
+  // sensors.last_distance_from_line = sensors.distance_from_line;
 
   if(sensors.simulateBatteryDrain(0)) {
     current_state = runningState::CHARGING;
@@ -81,5 +99,4 @@ void charge()
     current_state = runningState::DRIVING; // Switch back to driving state
   }
 }
-
 
