@@ -16,7 +16,7 @@ void loop() {
   sensors.readProximityForward();
   sensors.readDistanceFromLine();
 
-  Serial.println("Proximity Forward: " + String(sensors.proximity_forward) + ", Distance from Line: " + String(sensors.distance_from_line) + ", Battery Percent: " + String(sensors.battery_percent));
+  // Serial.println("Proximity Forward: " + String(sensors.proximity_forward) + ", Distance from Line: " + String(sensors.distance_from_line) + ", Battery Percent: " + String(sensors.battery_percent));
   if (sensors.proximity_forward <= 4) 
   {
     current_state = runningState::STOPPED;
@@ -50,27 +50,26 @@ void drive() // HC-SR04 distance sensor
   // to determine what input to give the motors.
   accumLineErrorCount += 1;
   
-  uint32_t lineErrorMicros = micros();
+  uint32_t lineErrorMillis = millis();
   lineError = sensors.distance_from_line;
-  int dError = (float)(lineError-lastLineError)/(float)(lineErrorMicros - lastLineErrorMicros);
+  int dError = (float)(lineError-lastLineError)/(float)(lineErrorMillis - lastLineErrorMillis);
   if (accumLineErrorCount > 50)
   {
     accumLineError = 0;
     accumLineErrorCount = 0;
   }
 
-  accumLineError += sensors.distance_from_line*(lineErrorMicros - lastLineErrorMicros);
+  accumLineError += sensors.distance_from_line*(lineErrorMillis - lastLineErrorMillis);
 
-  lastLineErrorMicros = lineErrorMicros;
+  Serial.println(lineErrorMillis - lastLineErrorMillis);
+  lastLineErrorMillis = lineErrorMillis;
   lastLineError = lineError;
-  int a = 1;
-  int b = 1;
-  int c = 1;
 
 
-  int correction = global_speed*(a*lineError + b*accumLineError + c*dError);
-
-  motors.setSpeeds(global_speed + correction, global_speed - correction);
+  int correction = global_speed*(lineError/40 + 0*accumLineError + 0*dError);
+  int left_speed = constrain(global_speed + correction, 0, 400);
+  int right_speed = constrain(global_speed - correction, 0, 400);
+  motors.setSpeeds(left_speed, right_speed);
   // double speed_relation = (static_cast<double>(sensors.distance_from_line)/static_cast<double>(2000))*(static_cast<double>(sensors.last_distance_from_line)/static_cast<double>(2000))*6;
 
   // int leftspeed = global_speed + global_speed*speed_relation;
