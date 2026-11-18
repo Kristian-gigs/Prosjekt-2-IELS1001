@@ -9,6 +9,7 @@ void setup() {
 
   btnA.waitForButton();
   sensors.calibrateLineSensor(motors);
+  lastBatteryCheck = 0;
 }
 
 void loop() {
@@ -74,8 +75,7 @@ void drive() // HC-SR04 distance sensor
 
   uint32_t x = lineErrorMillis - lastLineErrorMillis;
 
-  Serial.println("LineErrorMillis: " + String(lineErrorMillis) + ", LastLineErrorMillis: " + String(lastLineErrorMillis));
-  Serial.println("Dette trekkes fra batteri: " + String(global_speed * x * 0.03));
+  Serial.println("Dette trekkes fra batteri: " + String(global_speed * x * 0.000002) + "fordi; speed: " + String(global_speed) + ", time elapsed: " + String(x) + ", battery percent: " + String(sensors.battery_percent));
   Serial.println("speed: " + String(global_speed) + ", time elapsed: " + String(x) + ", battery percent: " + String(sensors.battery_percent));
 
   if (millis()-lastBatteryCheck > 1000)
@@ -114,7 +114,7 @@ void stop() // Vehicle is stopped
 void charge()
 {
   
-  sensors.battery_percent += (lastBatteryChargeTime - millis())*0.1; // Simulate battery charging
+  sensors.battery_percent += (millis() - lastBatteryChargeTime)*0.1; // Simulate battery charging
   if(sensors.battery_percent >= 100) {
     sensors.battery_percent = 100; // Cap battery percentage at 100%
     current_state = runningState::DRIVING; // Switch back to driving state
