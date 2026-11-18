@@ -89,8 +89,9 @@ void drive() // HC-SR04 distance sensor
     lastLineErrorMillis = lineErrorMillis;
   lastLineError = lineError;
 
-
-  int correction = global_speed*(lineError/40 + 0*accumLineError + 0*dError);
+  // PID tuning with Ziegel-Nichols. For P = lineerror/5, T_C = 1.45s ca. 
+  //
+  int correction = (static_cast<float>(global_speed)/static_cast<float>(max_speed))*((lineError/5)*0.6 + (0.54*accumLineError/5)/1.45 + 0.075*1.45*dError/5);
   int left_speed = constrain(global_speed + correction, 0, 400);
   int right_speed = constrain(global_speed - correction, 0, 400);
   motors.setSpeeds(left_speed, right_speed);
@@ -98,7 +99,7 @@ void drive() // HC-SR04 distance sensor
 
 void setSpeed()
 {
-  global_speed = (max_speed/sensors.number_dist_steps)*sensors.proximity_forward;
+  global_speed = (max_speed/2*sensors.number_dist_steps)*sensors.proximity_forward;
 
 }
 void stop() // Vehicle is stopped
