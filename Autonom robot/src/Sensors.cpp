@@ -48,6 +48,6 @@ void Sensors::readDistanceFromLine()
 
 bool Sensors::simulateBatteryDrain(int16_t speed, uint32_t timeElapsed)
 {
-    battery_percent -= speed * 0.0000003 * timeElapsed; // Simulate battery drain by decreasing the battery percentage
+    battery_percent -= speed * 0.000002 * timeElapsed; // Simulate battery drain by decreasing the battery percentage
     return battery_percent < 30; // Return true if battery percentage is below 30%    
 }

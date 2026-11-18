@@ -61,7 +61,6 @@ void drive() // HC-SR04 distance sensor
 
   accumLineError += sensors.distance_from_line*(lineErrorMillis - lastLineErrorMillis);
 
-  Serial.println(lineErrorMillis - lastLineErrorMillis);
 
   // double speed_relation = (static_cast<double>(sensors.distance_from_line)/static_cast<double>(2000))*(static_cast<double>(sensors.last_distance_from_line)/static_cast<double>(2000))*6;
 
@@ -76,13 +75,12 @@ void drive() // HC-SR04 distance sensor
   uint32_t x = lineErrorMillis - lastLineErrorMillis;
 
   Serial.println("LineErrorMillis: " + String(lineErrorMillis) + ", LastLineErrorMillis: " + String(lastLineErrorMillis));
-  Serial.println(global_speed * x * 0.03);
+  Serial.println("Dette trekkes fra batteri: " + String(global_speed * x * 0.03));
   Serial.println("speed: " + String(global_speed) + ", time elapsed: " + String(x) + ", battery percent: " + String(sensors.battery_percent));
-  if(sensors.simulateBatteryDrain(global_speed, lineErrorMillis - lastLineErrorMillis)) {
-    current_state = runningState::CHARGING;
+
   if (millis()-lastBatteryCheck > 1000)
   {
-    if(sensors.simulateBatteryDrain(global_speed)) {
+    if(sensors.simulateBatteryDrain(global_speed, lineErrorMillis - lastLineErrorMillis)) {
       lastBatteryChargeTime = millis();
       current_state = runningState::CHARGING;
     }
