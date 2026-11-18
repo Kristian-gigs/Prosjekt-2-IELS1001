@@ -79,9 +79,11 @@ void drive() // HC-SR04 distance sensor
   // motors.setSpeeds(leftspeed, rightspeed);
 
   // sensors.last_distance_from_line = sensors.distance_from_line;
-
-  if(sensors.simulateBatteryDrain(global_speed)) {
-    current_state = runningState::CHARGING;
+  if (millis()-lastBatteryCheck > 1000)
+  {
+    if(sensors.simulateBatteryDrain(global_speed)) {
+      current_state = runningState::CHARGING;
+    }
   }
 }
 
