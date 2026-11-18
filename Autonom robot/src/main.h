@@ -20,6 +20,7 @@ short lastLineError;
 uint32_t lastBatteryCheck;
 uint32_t lastBatteryChargeTime;
 uint32_t lastLineErrorMillis;
+uint32_t lastStopIterationMillis;
 int32_t accumLineError = 0;
 short accumLineErrorCount = 0;
 

@@ -96,10 +96,11 @@ void setSpeed()
 void stop() // Vehicle is stopped
 {
   motors.setSpeeds(0, 0);
-  sensors.battery_percent -= 0.05; //simulate low battery drain
+  sensors.battery_percent -= 0.001*(millis() - lastStopIterationMillis); //simulate low battery drain
   display.clear();
   display.gotoXY(0, 0);
   display.print("Hindrance!");
+  lastStopIterationMillis = millis();
 }
 
 void charge()
