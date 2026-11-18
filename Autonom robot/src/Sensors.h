@@ -48,5 +48,5 @@ class Sensors {
         void calibrateLineSensor(Zumo32U4Motors &motors);
         void readProximityForward();
         void readDistanceFromLine();
-        bool simulateBatteryDrain(int16_t speed);
+        bool simulateBatteryDrain(int16_t speed, uint32_t timeElapsed);
 };
