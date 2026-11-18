@@ -16,7 +16,7 @@ void loop() {
   sensors.readProximityForward();
   sensors.readDistanceFromLine();
 
-  // Serial.println("Proximity Forward: " + String(sensors.proximity_forward) + ", Distance from Line: " + String(sensors.distance_from_line) + ", Battery Percent: " + String(sensors.battery_percent));
+  Serial.println("Proximity Forward: " + String(sensors.proximity_forward) + ", Distance from Line: " + String(sensors.distance_from_line) + ", Battery Percent: " + String(sensors.battery_percent));
   if (sensors.proximity_forward <= 4) 
   {
     current_state = runningState::STOPPED;
@@ -62,14 +62,7 @@ void drive() // HC-SR04 distance sensor
   accumLineError += sensors.distance_from_line*(lineErrorMillis - lastLineErrorMillis);
 
   Serial.println(lineErrorMillis - lastLineErrorMillis);
-  lastLineErrorMillis = lineErrorMillis;
-  lastLineError = lineError;
 
-
-  int correction = global_speed*(lineError/40 + 0*accumLineError + 0*dError);
-  int left_speed = constrain(global_speed + correction, 0, 400);
-  int right_speed = constrain(global_speed - correction, 0, 400);
-  motors.setSpeeds(left_speed, right_speed);
   // double speed_relation = (static_cast<double>(sensors.distance_from_line)/static_cast<double>(2000))*(static_cast<double>(sensors.last_distance_from_line)/static_cast<double>(2000))*6;
 
   // int leftspeed = global_speed + global_speed*speed_relation;
@@ -80,9 +73,23 @@ void drive() // HC-SR04 distance sensor
 
   // sensors.last_distance_from_line = sensors.distance_from_line;
 
-  if(sensors.simulateBatteryDrain(global_speed)) {
+  uint32_t x = lineErrorMillis - lastLineErrorMillis;
+
+  Serial.println("LineErrorMillis: " + String(lineErrorMillis) + ", LastLineErrorMillis: " + String(lastLineErrorMillis));
+  Serial.println(global_speed * x * 0.03);
+  Serial.println("speed: " + String(global_speed) + ", time elapsed: " + String(x) + ", battery percent: " + String(sensors.battery_percent));
+  if(sensors.simulateBatteryDrain(global_speed, lineErrorMillis - lastLineErrorMillis)) {
     current_state = runningState::CHARGING;
   }
+
+    lastLineErrorMillis = lineErrorMillis;
+  lastLineError = lineError;
+
+
+  int correction = global_speed*(lineError/40 + 0*accumLineError + 0*dError);
+  int left_speed = constrain(global_speed + correction, 0, 400);
+  int right_speed = constrain(global_speed - correction, 0, 400);
+  motors.setSpeeds(left_speed, right_speed);
 }
 
 void setSpeed()
