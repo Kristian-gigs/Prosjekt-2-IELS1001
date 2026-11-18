@@ -18,6 +18,7 @@ PololuSH1106 display(1, 30, 0, 17, 13);
 short lineError;
 short lastLineError;
 uint32_t lastBatteryCheck;
+uint32_t lastBatteryChargeTime;
 uint32_t lastLineErrorMillis;
 int32_t accumLineError = 0;
 short accumLineErrorCount = 0;
