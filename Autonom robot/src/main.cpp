@@ -21,6 +21,7 @@ void loop() {
   if (sensors.proximity_forward <= 4) 
   {
     current_state = runningState::STOPPED;
+    lastStopIterationMillis = millis();
   } 
   else 
   {
@@ -73,6 +74,11 @@ void drive() // HC-SR04 distance sensor
 
   // sensors.last_distance_from_line = sensors.distance_from_line;
 
+  if (lastLineErrorMillis == 0){
+    Serial.println("DEN KJØRER FØRSTE GANG!!!!!!");
+    lastLineErrorMillis = lineErrorMillis - (lineErrorMillis - 35);
+    Serial.println(lastLineErrorMillis);
+  }
   uint32_t x = lineErrorMillis - lastLineErrorMillis;
 
   Serial.println("Dette trekkes fra batteri: " + String(global_speed * x * 0.000002) + "fordi; speed: " + String(global_speed) + ", time elapsed: " + String(x) + ", battery percent: " + String(sensors.battery_percent));
@@ -100,12 +106,13 @@ void drive() // HC-SR04 distance sensor
 void setSpeed()
 {
   global_speed = (max_speed/2*sensors.number_dist_steps)*sensors.proximity_forward;
+  Serial.println("max speed: " + String(max_speed) + "number_dist_steps: " + String(sensors.number_dist_steps) + "Proximity_forward: " + String(sensors.proximity_forward));
 
 }
 void stop() // Vehicle is stopped
 {
   motors.setSpeeds(0, 0);
-  sensors.battery_percent -= 0.001*(millis() - lastStopIterationMillis); //simulate low battery drain
+  sensors.simulateBatteryDrain(0, millis() - lastStopIterationMillis);
   display.clear();
   display.gotoXY(0, 0);
   display.print("Hindrance!");
