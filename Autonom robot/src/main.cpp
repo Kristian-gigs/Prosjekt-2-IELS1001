@@ -107,6 +107,7 @@ void setSpeed()
 void stop() // Vehicle is stopped
 {
   motors.setSpeeds(0, 0);
+  global_speed = 0;
   sensors.simulateBatteryDrain(0, millis() - lastStopIterationMillis);
   display.clear();
   display.gotoXY(0, 0);
