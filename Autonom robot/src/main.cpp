@@ -64,7 +64,7 @@ void drive() // HC-SR04 distance sensor
   accumLineError += sensors.distance_from_line*(lineErrorMillis - lastLineErrorMillis);
 
 
-  // double speed_relation = (static_cast<double>(sensors.distance_from_line)/static_cast<double>(2000))*(static_cast<double>(sensors.last_distance_from_line)/static_cast<double>(2000))*6;
+  // double speed_relation = (static_cast<double>(sensors.distance_from_line)/static_cast<double>(2000))*(static_cast<double>(sensors.distance_from_line / sensors.last_distance_from_line)/static_cast<double>(2000))*6;
 
   // int leftspeed = global_speed + global_speed*speed_relation;
   // int rightspeed = global_speed - global_speed*speed_relation;
@@ -74,11 +74,11 @@ void drive() // HC-SR04 distance sensor
 
   // sensors.last_distance_from_line = sensors.distance_from_line;
 
-  if (lastLineErrorMillis == 0){
-    Serial.println("DEN KJØRER FØRSTE GANG!!!!!!");
-    lastLineErrorMillis = lineErrorMillis - (lineErrorMillis - 35);
-    Serial.println(lastLineErrorMillis);
-  }
+  // if (lastLineErrorMillis == 0){
+  //   Serial.println("DEN KJØRER FØRSTE GANG!!!!!!");
+  //   lastLineErrorMillis = lineErrorMillis - (lineErrorMillis - 35);
+  //   Serial.println(lastLineErrorMillis);
+  // }
   uint32_t x = lineErrorMillis - lastLineErrorMillis;
 
   Serial.println("Dette trekkes fra batteri: " + String(global_speed * x * 0.000002) + "fordi; speed: " + String(global_speed) + ", time elapsed: " + String(x) + ", battery percent: " + String(sensors.battery_percent));
@@ -96,8 +96,8 @@ void drive() // HC-SR04 distance sensor
   lastLineError = lineError;
 
   // PID tuning with Ziegel-Nichols. For P = lineerror/5, T_C = 1.45s ca. 
-  //
-  int correction = (static_cast<float>(global_speed)/static_cast<float>(max_speed))*((lineError/5)*0.6 + (0.54*accumLineError/5)/1.45 + 0.075*1.45*dError/5);
+  // https://docs.simplefoc.com/zn_tuning_pid
+  int correction = (static_cast<float>(global_speed)/static_cast<float>(max_speed))*(lineError/3 + accumLineError*0.00001 + 20*dError);
   int left_speed = constrain(global_speed + correction, 0, 400);
   int right_speed = constrain(global_speed - correction, 0, 400);
   motors.setSpeeds(left_speed, right_speed);
@@ -105,7 +105,7 @@ void drive() // HC-SR04 distance sensor
 
 void setSpeed()
 {
-  global_speed = (max_speed/2*sensors.number_dist_steps)*sensors.proximity_forward;
+  global_speed = (max_speed/(2*sensors.number_dist_steps))*sensors.proximity_forward;
   Serial.println("max speed: " + String(max_speed) + "number_dist_steps: " + String(sensors.number_dist_steps) + "Proximity_forward: " + String(sensors.proximity_forward));
 
 }
