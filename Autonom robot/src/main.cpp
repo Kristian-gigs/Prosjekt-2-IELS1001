@@ -74,11 +74,6 @@ void drive() // HC-SR04 distance sensor
 
   // sensors.last_distance_from_line = sensors.distance_from_line;
 
-  // if (lastLineErrorMillis == 0){
-  //   Serial.println("DEN KJØRER FØRSTE GANG!!!!!!");
-  //   lastLineErrorMillis = lineErrorMillis - (lineErrorMillis - 35);
-  //   Serial.println(lastLineErrorMillis);
-  // }
   uint32_t x = lineErrorMillis - lastLineErrorMillis;
 
   Serial.println("Dette trekkes fra batteri: " + String(global_speed * x * 0.000002) + "fordi; speed: " + String(global_speed) + ", time elapsed: " + String(x) + ", battery percent: " + String(sensors.battery_percent));
