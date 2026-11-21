@@ -14,11 +14,11 @@ void setup() {
 
 void loop() {
 
-  sensors.readProximityForward();
-  sensors.readDistanceFromLine();
+  sensors.readProximityForward(); // Read prox to objects in front for collission prevention and speed regulation.
+  sensors.readDistanceFromLine(); // Read position in relation to target path on the floor.
 
   Serial.println("Proximity Forward: " + String(sensors.proximity_forward) + ", Distance from Line: " + String(sensors.distance_from_line) + ", Battery Percent: " + String(sensors.battery_percent));
-  if (sensors.proximity_forward <= 4) 
+  if (sensors.proximity_forward <= 4) // Chooses stopped case if collision imminent. Otherwise continues as ordinary.
   {
     current_state = runningState::STOPPED;
     lastStopIterationMillis = millis();
@@ -28,6 +28,8 @@ void loop() {
     current_state = runningState::DRIVING;
   }
 
+
+  // Switch statement with case functions for readability and easy prototyping.
   switch (current_state)
   {
     case runningState::DRIVING:
@@ -42,11 +44,11 @@ void loop() {
   }
 }
 
-void drive() // HC-SR04 distance sensor
+void drive() // Case when the vehicle is free to drive.
 {
   setSpeed(); // Set the global speed of motors based on distance from objects in front.
 
-  // This module below is a PID regulator to try and regulate the motors based on the line posistion.
+  // This module below is a PID regulator to try and regulate the motors based on the line posistion. Goal is to be as on the line as possible.
   // The motor_l and motor_r relationship regulates the turning angle which again controlls the rate of change of lineposition.
   // In the PID regulator we use the ProportionalLineError, Accumulated line error and rate of change of line error
   // to determine what input to give the motors.
@@ -90,8 +92,7 @@ void drive() // HC-SR04 distance sensor
     lastLineErrorMillis = lineErrorMillis;
   lastLineError = lineError;
 
-  // PID tuning with Ziegel-Nichols. For P = lineerror/5, T_C = 1.45s ca. 
-  // https://docs.simplefoc.com/zn_tuning_pid
+
   int correction = (static_cast<float>(global_speed)/static_cast<float>(max_speed))*(lineError/3 + accumLineError*0.00001 + 20*dError);
   int left_speed = constrain(global_speed + correction, 0, 400);
   int right_speed = constrain(global_speed - correction, 0, 400);
