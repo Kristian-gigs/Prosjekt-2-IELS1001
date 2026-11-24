@@ -17,11 +17,15 @@ void loop() {
   sensors.readProximityForward(); // Read prox to objects in front for collission prevention and speed regulation.
   sensors.readDistanceFromLine(); // Read position in relation to target path on the floor.
 
+  bool manualStop = btnA.getSingleDebouncedPress();
+
+
   Serial.println("Proximity Forward: " + String(sensors.proximity_forward) + ", Distance from Line: " + String(sensors.distance_from_line) + ", Battery Percent: " + String(sensors.battery_percent));
-  if (sensors.proximity_forward <= 4) // Chooses stopped case if collision imminent. Otherwise continues as ordinary.
+  if (sensors.proximity_forward <= 4 || manualStop) // Chooses stopped case if collision imminent. Also stops if manualStop = true. Otherwise continues as ordinary.
   {
     current_state = runningState::STOPPED;
     lastStopIterationMillis = millis();
+    stopStartTime = millis();
   } 
   else 
   {
@@ -102,7 +106,7 @@ void drive() // Case when the vehicle is free to drive.
 void setSpeed()
 {
   global_speed = (max_speed/(2*sensors.number_dist_steps))*sensors.proximity_forward;
-  Serial.println("max speed: " + String(max_speed) + "number_dist_steps: " + String(sensors.number_dist_steps) + "Proximity_forward: " + String(sensors.proximity_forward));
+  Serial.println("max speed: " + String(max_speed) + "number_dist_steps: " + String(sensors.number_dist_steps) + "Proximity_forward: " + String(sensors.proximity_forward)); // Debug
 
 }
 void stop() // Vehicle is stopped
@@ -110,9 +114,20 @@ void stop() // Vehicle is stopped
   motors.setSpeeds(0, 0);
   global_speed = 0;
   sensors.simulateBatteryDrain(0, millis() - lastStopIterationMillis);
+
   display.clear();
   display.gotoXY(0, 0);
-  display.print("Hindrance!");
+
+  if (manualStop)
+  {
+    float stoppedTime = (stopStartTime-millis())*0.001;
+    display.println("Stopped:" + String(stoppedTime));
+  }
+  else
+  {
+    display.println("Hindrance!");
+  }
+
   lastStopIterationMillis = millis();
 }
 

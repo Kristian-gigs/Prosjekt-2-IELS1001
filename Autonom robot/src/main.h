@@ -24,6 +24,9 @@ uint32_t lastStopIterationMillis;
 int32_t accumLineError = 0;
 short accumLineErrorCount = 0;
 
+bool manualStop = false;
+uint32_t stopStartTime = 0;
+
 void drive();
 void setSpeed();
 void stop();
