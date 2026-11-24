@@ -17,10 +17,18 @@ void loop() {
   sensors.readProximityForward(); // Read prox to objects in front for collission prevention and speed regulation.
   sensors.readDistanceFromLine(); // Read position in relation to target path on the floor.
 
-  bool manualStop = btnA.getSingleDebouncedPress();
+  if (btnA.getSingleDebouncedPress()) // Flips the state of manualStop if button A was pressed.
+  {
+    manualStop = !manualStop;
 
+    if(!manualStop) // Waits for release when car is let free from manualStop. Prevents the car from driving while user is pressing the button. Safety reasons. Also small delay for user to remove fingers.
+    {
+      btnA.waitForRelease();
+      delay(50);
+    }
+  }
 
-  Serial.println("Proximity Forward: " + String(sensors.proximity_forward) + ", Distance from Line: " + String(sensors.distance_from_line) + ", Battery Percent: " + String(sensors.battery_percent));
+  Serial.println("Proximity Forward: " + String(sensors.proximity_forward) + ", Distance from Line: " + String(sensors.distance_from_line) + ", Battery Percent: " + String(sensors.battery_percent)); // Debug
   if (sensors.proximity_forward <= 4 || manualStop) // Chooses stopped case if collision imminent. Also stops if manualStop = true. Otherwise continues as ordinary.
   {
     current_state = runningState::STOPPED;
@@ -82,8 +90,8 @@ void drive() // Case when the vehicle is free to drive.
 
   uint32_t x = lineErrorMillis - lastLineErrorMillis;
 
-  Serial.println("Dette trekkes fra batteri: " + String(global_speed * x * 0.000002) + "fordi; speed: " + String(global_speed) + ", time elapsed: " + String(x) + ", battery percent: " + String(sensors.battery_percent));
-  Serial.println("speed: " + String(global_speed) + ", time elapsed: " + String(x) + ", battery percent: " + String(sensors.battery_percent));
+  Serial.println("Dette trekkes fra batteri: " + String(global_speed * x * 0.000002) + "fordi; speed: " + String(global_speed) + ", time elapsed: " + String(x) + ", battery percent: " + String(sensors.battery_percent)); // Debug
+  Serial.println("speed: " + String(global_speed) + ", time elapsed: " + String(x) + ", battery percent: " + String(sensors.battery_percent)); // Debug
 
   if (millis()-lastBatteryCheck > 1000)
   {
@@ -118,7 +126,7 @@ void stop() // Vehicle is stopped
   display.clear();
   display.gotoXY(0, 0);
 
-  if (manualStop)
+  if (manualStop) // Calculates and prints stopped time if vehicle was manually stopped.
   {
     float stoppedTime = (stopStartTime-millis())*0.001;
     display.println("Stopped:" + String(stoppedTime));
