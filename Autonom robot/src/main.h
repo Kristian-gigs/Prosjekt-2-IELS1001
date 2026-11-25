@@ -3,7 +3,6 @@
 #include <Zumo32U4.h>
 #include <PololuOLED.h>
 #include "Sensors.h"
-#include "Auxiliary.cpp"
 
 enum class runningState { DRIVING, STOPPED, CHARGING};
 
