@@ -110,7 +110,7 @@ void drive() // Case when the vehicle is free to drive.
     }
   }
 
-    lastLineErrorMillis = lineErrorMillis;
+  lastLineErrorMillis = lineErrorMillis;
   lastLineError = lineError;
 
 
