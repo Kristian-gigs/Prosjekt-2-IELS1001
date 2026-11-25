@@ -116,6 +116,7 @@ void setSpeed()
   Serial.println("max speed: " + String(max_speed) + "number_dist_steps: " + String(sensors.number_dist_steps) + "Proximity_forward: " + String(sensors.proximity_forward)); // Debug
 
 }
+
 void stop() // Vehicle is stopped
 {
   motors.setSpeeds(0, 0);
