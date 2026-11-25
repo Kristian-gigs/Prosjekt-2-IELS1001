@@ -1,7 +1,7 @@
 #include "main.h"
 
 
-runningState current_state = runningState::STOPPED;
+runningState current_state = runningState::STOPPED; // For choosing which state the car should be in based on sensor/user inputs.
 
 
 void setup() {
@@ -95,7 +95,7 @@ void drive() // Case when the vehicle is free to drive.
   if (millis()-lastBatteryCheck > 1000)
   {
     lastBatteryCheck = millis();
-    
+
     if(sensors.simulateBatteryDrain(global_speed, lineErrorMillis - lastLineErrorMillis)) {
       lastBatteryChargeTime = millis();
       current_state = runningState::CHARGING;
@@ -112,7 +112,7 @@ void drive() // Case when the vehicle is free to drive.
   motors.setSpeeds(left_speed, right_speed);
 }
 
-void setSpeed()
+void setSpeed() // Sets the global speed based on the distance from objects in front.
 {
   global_speed = (max_speed/(2*sensors.number_dist_steps))*sensors.proximity_forward;
   Serial.println("max speed: " + String(max_speed) + "number_dist_steps: " + String(sensors.number_dist_steps) + "Proximity_forward: " + String(sensors.proximity_forward)); // Debug
@@ -141,7 +141,7 @@ void stop() // Vehicle is stopped
   lastStopIterationMillis = millis();
 }
 
-void charge()
+void charge() // Simulates a charging state for the vehicle
 {
   
   sensors.battery_percent += (millis() - lastBatteryChargeTime)*0.1; // Simulate battery charging
