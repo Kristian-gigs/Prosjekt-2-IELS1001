@@ -42,6 +42,7 @@ class Sensors {
     uint16_t dist_highResLevels[16] = {4, 5, 6, 8, 10, 12, 16, 20, 25, 31, 39, 48, 61, 76, 96, 120};
     Zumo32U4ProximitySensors proxSensors;
     Zumo32U4LineSensors lineSensors;
+    Zumo32U4Buzzer buzzer;
 
     public:
         void init();

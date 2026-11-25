@@ -24,7 +24,8 @@ void loop() {
     if(!manualStop) // Waits for release when car is let free from manualStop. Prevents the car from driving while user is pressing the button. Safety reasons. Also small delay for user to remove fingers.
     {
       btnA.waitForRelease();
-      delay(50);
+      sensors.buzzer.playFrequency(400, 1000, 15);
+      delay(1000);
     }
   }
 
@@ -59,6 +60,14 @@ void loop() {
 void drive() // Case when the vehicle is free to drive.
 {
   setSpeed(); // Set the global speed of motors based on distance from objects in front.
+
+  // The if statement below turns the car by 180 degrees if the line is not present, assuming that this means the car has reached the end of the line.
+  if (sensors.lineSensVals[0] < 5 && sensors.lineSensVals[1] < 5 && sensors.lineSensVals[2] < 5 && sensors.lineSensVals[3] < 5 && sensors.lineSensVals[4] < 5)
+  {
+    motors.setSpeeds(-200, 200);
+    delay(710);
+    motors.setSpeeds(0, 0);
+  }
 
   // This module below is a PID regulator to try and regulate the motors based on the line posistion. Goal is to be as on the line as possible.
   // The motor_l and motor_r relationship regulates the turning angle which again controlls the rate of change of lineposition.

@@ -11,11 +11,12 @@ void Sensors::init() // Func to add in init() part of the main code. Initialises
 void Sensors::calibrateLineSensor(Zumo32U4Motors &motors) // Calibrate line sensors by getting highest and lowest values from the sensors while the vehicle rotates above the line.
 {
   // To indicate we are in calibration mode, turn on the yellow LED
-  // and print "Line cal" on the display.
+  // and print "Line cal" on the display. Play sound to notify handler and bystanders that the vehicle will move.
   ledYellow(1);
-  
+  buzzer.playFrequency(400, 1000, 15);
+  delay(1000); // Safety delay to allow handler to remove hands from the vehicle before it starts moving.
 
-  delay(1000);
+
   for(uint16_t i = 0; i < 480; i++)
   {
     if (i > 120 && i <= 360)
