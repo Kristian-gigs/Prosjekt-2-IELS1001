@@ -87,16 +87,6 @@ void drive() // Case when the vehicle is free to drive.
   accumLineError += sensors.distance_from_line*(lineErrorMillis - lastLineErrorMillis);
 
 
-  // double speed_relation = (static_cast<double>(sensors.distance_from_line)/static_cast<double>(2000))*(static_cast<double>(sensors.distance_from_line / sensors.last_distance_from_line)/static_cast<double>(2000))*6;
-
-  // int leftspeed = global_speed + global_speed*speed_relation;
-  // int rightspeed = global_speed - global_speed*speed_relation;
-  // leftspeed = constrain(leftspeed, 0, global_speed);
-  // rightspeed = constrain(rightspeed, 0, global_speed);
-  // motors.setSpeeds(leftspeed, rightspeed);
-
-  // sensors.last_distance_from_line = sensors.distance_from_line;
-
   uint32_t x = lineErrorMillis - lastLineErrorMillis;
 
   Serial.println("Dette trekkes fra batteri: " + String(global_speed * x * 0.000002) + "fordi; speed: " + String(global_speed) + ", time elapsed: " + String(x) + ", battery percent: " + String(sensors.battery_percent)); // Debug
