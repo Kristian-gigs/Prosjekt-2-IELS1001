@@ -94,6 +94,8 @@ void drive() // Case when the vehicle is free to drive.
 
   if (millis()-lastBatteryCheck > 1000)
   {
+    lastBatteryCheck = millis();
+    
     if(sensors.simulateBatteryDrain(global_speed, lineErrorMillis - lastLineErrorMillis)) {
       lastBatteryChargeTime = millis();
       current_state = runningState::CHARGING;
