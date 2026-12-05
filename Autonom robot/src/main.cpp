@@ -18,6 +18,11 @@ void loop() {
   sensors.readProximityForward(); // Read prox to objects in front for collission prevention and speed regulation.
   sensors.readDistanceFromLine(); // Read position in relation to target path on the floor.
 
+  if (btnB.getSingleDebouncedPress())
+  {
+    showSpeed = !showSpeed;
+  }
+
   if (btnA.getSingleDebouncedPress()) // Flips the state of manualStop if button A was pressed.
   {
     manualStop = !manualStop;
@@ -110,7 +115,17 @@ void drive() // Case when the vehicle is free to drive.
   int right_speed = constrain(global_speed - correction, 0, 400);
   motors.setSpeeds(left_speed, right_speed);
 
-  display.println("Battery: " + String(sensors.battery_percent) + "%");
+  display.clear();
+  display.gotoXY(0,0);
+  if (showSpeed)
+  {
+    display.println("Speed: " + String(global_speed));
+  }
+  else
+  {
+    display.println("Battery: " + String(sensors.battery_percent));
+  }
+  
 }
 
 void setSpeed() // Sets the global speed based on the distance from objects in front.
@@ -144,7 +159,8 @@ void stop() // Vehicle is stopped
 
 void charge() // Simulates a charging state for the vehicle
 {
-  
+  display.println("Charging: " + String(sensors.battery_percent)); // Print battery during charging to display.
+
   sensors.battery_percent += (millis() - lastBatteryChargeTime)*0.1; // Simulate battery charging
   if(sensors.battery_percent >= 100) {
     sensors.battery_percent = 100; // Cap battery percentage at 100%
