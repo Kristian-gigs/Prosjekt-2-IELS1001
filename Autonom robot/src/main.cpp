@@ -10,7 +10,7 @@ void setup() {
 
   btnA.waitForButton();
   sensors.calibrateLineSensor(motors);
-  lastBatteryCheck = 0;
+  lastBatteryCheck = millis();
 }
 
 void loop() {
@@ -139,8 +139,9 @@ void stop() // Vehicle is stopped
 {
   motors.setSpeeds(0, 0);
   global_speed = 0;
-  sensors.simulateBatteryDrain(0, millis() - lastStopIterationMillis);
 
+  sensors.simulateBatteryDrain(0, millis() - lastStopIterationMillis);
+  lastBatteryCheck = millis();
   display.clear();
   display.gotoXY(0, 0);
 
