@@ -1,7 +1,7 @@
 #include "main.h"
 
 
-runningState current_state = runningState::STOPPED;
+runningState current_state = runningState::STOPPED; // For choosing which state the car should be in based on sensor/user inputs.
 
 
 void setup() {
@@ -9,24 +9,40 @@ void setup() {
 
   btnA.waitForButton();
   sensors.calibrateLineSensor(motors);
+  lastBatteryCheck = 0;
 }
 
 void loop() {
 
-  /*if(sensors.simulateBatteryDrain()){
-    Serial.println("Battery low! Switching to CHARGING state.");
-  }*/
-  sensors.readProximityForward();
+  sensors.readProximityForward(); // Read prox to objects in front for collission prevention and speed regulation.
+  sensors.readDistanceFromLine(); // Read position in relation to target path on the floor.
 
-  if (sensors.proximity_forward < 4) 
+  if (btnA.getSingleDebouncedPress()) // Flips the state of manualStop if button A was pressed.
+  {
+    manualStop = !manualStop;
+
+    if(!manualStop) // Waits for release when car is let free from manualStop. Prevents the car from driving while user is pressing the button. Safety reasons. Also small delay for user to remove fingers.
+    {
+      btnA.waitForRelease();
+      sensors.buzzer.playFrequency(400, 1000, 15);
+      delay(1000);
+    }
+  }
+
+  Serial.println("Proximity Forward: " + String(sensors.proximity_forward) + ", Distance from Line: " + String(sensors.distance_from_line) + ", Battery Percent: " + String(sensors.battery_percent)); // Debug
+  if (sensors.proximity_forward <= 4 || manualStop) // Chooses stopped case if collision imminent. Also stops if manualStop = true. Otherwise continues as ordinary.
   {
     current_state = runningState::STOPPED;
+    lastStopIterationMillis = millis();
+    stopStartTime = millis();
   } 
   else 
   {
     current_state = runningState::DRIVING;
   }
 
+
+  // Switch statement with case functions for readability and easy prototyping.
   switch (current_state)
   {
     case runningState::DRIVING:
@@ -41,35 +57,98 @@ void loop() {
   }
 }
 
-void drive() // HC-SR04 distance sensor
+void drive() // Case when the vehicle is free to drive.
 {
-  int16_t speedDifference = sensors.distance_from_line / 2 + 20 * (sensors.distance_from_line - sensors.last_distance_from_line);
-  sensors.last_distance_from_line = sensors.distance_from_line;
+  setSpeed(); // Set the global speed of motors based on distance from objects in front.
 
-  int16_t leftSpeed_relative = (int16_t)max_speed + speedDifference;
-  int16_t rightSpeed_relative = (int16_t)max_speed - speedDifference;
-  leftSpeed_relative = constrain(leftSpeed_relative, 0, (int16_t)max_speed);
-  rightSpeed_relative = constrain(rightSpeed_relative, 0, (int16_t)max_speed);
-
-  double speedRelation = leftSpeed_relative/rightSpeed_relative;
-  int leftSpeed = 
-  motors.setSpeeds(400*sensors.proximity_forward/sensors.number_dist_steps, (400)*sensors.proximity_forward/sensors.number_dist_steps);
-  if(sensors.simulateBatteryDrain()) {
-    current_state = runningState::CHARGING;
+  // The if statement below turns the car by 180 degrees if the line is not present, assuming that this means the car has reached the end of the line.
+  if (sensors.lineSensVals[0] < 5 && sensors.lineSensVals[1] < 5 && sensors.lineSensVals[2] < 5 && sensors.lineSensVals[3] < 5 && sensors.lineSensVals[4] < 5)
+  {
+    motors.setSpeeds(-200, 200);
+    delay(710);
+    motors.setSpeeds(0, 0);
   }
+
+  // This module below is a PID regulator to try and regulate the motors based on the line posistion. Goal is to be as on the line as possible.
+  // The motor_l and motor_r relationship regulates the turning angle which again controlls the rate of change of lineposition.
+  // In the PID regulator we use the ProportionalLineError, Accumulated line error and rate of change of line error
+  // to determine what input to give the motors.
+  accumLineErrorCount += 1;
+  
+  uint32_t lineErrorMillis = millis();
+  lineError = sensors.distance_from_line;
+  int dError = (float)(lineError-lastLineError)/(float)(lineErrorMillis - lastLineErrorMillis);
+  if (accumLineErrorCount > 50)
+  {
+    accumLineError = 0;
+    accumLineErrorCount = 0;
+  }
+
+  accumLineError += sensors.distance_from_line*(lineErrorMillis - lastLineErrorMillis);
+
+
+  uint32_t x = lineErrorMillis - lastLineErrorMillis;
+
+  Serial.println("Dette trekkes fra batteri: " + String(global_speed * x * 0.000002) + "fordi; speed: " + String(global_speed) + ", time elapsed: " + String(x) + ", battery percent: " + String(sensors.battery_percent)); // Debug
+  Serial.println("speed: " + String(global_speed) + ", time elapsed: " + String(x) + ", battery percent: " + String(sensors.battery_percent)); // Debug
+
+  if (millis()-lastBatteryCheck > 1000)
+  {
+    lastBatteryCheck = millis();
+
+    if(sensors.simulateBatteryDrain(global_speed, lineErrorMillis - lastLineErrorMillis)) {
+      lastBatteryChargeTime = millis();
+      current_state = runningState::CHARGING;
+    }
+  }
+
+  lastLineErrorMillis = lineErrorMillis;
+  lastLineError = lineError;
+
+
+  int correction = (static_cast<float>(global_speed)/static_cast<float>(max_speed))*(lineError/3 + accumLineError*0.00001 + 20*dError);
+  int left_speed = constrain(global_speed + correction, 0, 400);
+  int right_speed = constrain(global_speed - correction, 0, 400);
+  motors.setSpeeds(left_speed, right_speed);
+}
+
+void setSpeed() // Sets the global speed based on the distance from objects in front.
+{
+  global_speed = (max_speed/(2*sensors.number_dist_steps))*sensors.proximity_forward;
+  Serial.println("max speed: " + String(max_speed) + "number_dist_steps: " + String(sensors.number_dist_steps) + "Proximity_forward: " + String(sensors.proximity_forward)); // Debug
+
 }
 
 void stop() // Vehicle is stopped
 {
   motors.setSpeeds(0, 0);
+  global_speed = 0;
+  sensors.simulateBatteryDrain(0, millis() - lastStopIterationMillis);
+
   display.clear();
   display.gotoXY(0, 0);
-  display.print("Hindrance!");
+
+  if (manualStop) // Calculates and prints stopped time if vehicle was manually stopped.
+  {
+    float stoppedTime = (stopStartTime-millis())*0.001;
+    display.println("Stopped:" + String(stoppedTime));
+  }
+  else
+  {
+    display.println("Hindrance!");
+  }
+
+  lastStopIterationMillis = millis();
 }
 
-void charge()
+void charge() // Simulates a charging state for the vehicle
 {
-
+  
+  sensors.battery_percent += (millis() - lastBatteryChargeTime)*0.1; // Simulate battery charging
+  if(sensors.battery_percent >= 100) {
+    sensors.battery_percent = 100; // Cap battery percentage at 100%
+    current_state = runningState::DRIVING; // Switch back to driving state
+  }
+  lastBatteryChargeTime = millis();
 }
-
 
