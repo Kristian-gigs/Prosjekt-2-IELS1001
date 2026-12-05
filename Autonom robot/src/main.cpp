@@ -33,6 +33,10 @@ void loop() {
       sensors.buzzer.playFrequency(400, 1000, 15);
       delay(1000);
     }
+    else // Gets the time when the car stopped driving for the displaying of stopped time.
+    {
+      stopStartTime = millis();
+    }
   }
 
   Serial.println("Proximity Forward: " + String(sensors.proximity_forward) + ", Distance from Line: "  + String(sensors.distance_from_line) + ", Battery Percent: " + String(sensors.battery_percent)); // Debug
@@ -149,7 +153,7 @@ void stop() // Vehicle is stopped
 
   if (manualStop) // Calculates and prints stopped time if vehicle was manually stopped.
   {
-    float stoppedTime = (stopStartTime-millis())*0.001;
+    float stoppedTime = (millis() - stopStartTime)*0.001;
     display.println("Stopped:" + String(stoppedTime));
   }
   else
@@ -163,7 +167,8 @@ void stop() // Vehicle is stopped
 void charge() // Simulates a charging state for the vehicle
 {
   display.println("Charging: " + String(sensors.battery_percent)); // Print battery during charging to display.
-
+  motors.setSpeeds(0,0);
+  
   sensors.battery_percent += (millis() - lastBatteryChargeTime)*0.1; // Simulate battery charging
   if(sensors.battery_percent >= 85) {
     sensors.battery_percent = 85; // Cap battery percentage at 85%
