@@ -49,6 +49,6 @@ void Sensors::readDistanceFromLine() // Reads the vehicles distance from target 
 
 bool Sensors::simulateBatteryDrain(int16_t speed, uint32_t timeElapsed) // Func for battery drain sim for ease of testing of charging.
 {
-    battery_percent -= (0.003 + speed * 0.000005 )* timeElapsed; // Simulate battery drain by decreasing the battery percentage
+    battery_percent -= (0.0006 + speed * 0.00002 )* timeElapsed; // Simulate battery drain by decreasing the battery percentage
     return battery_percent < 30; // Return true if battery percentage is below 30%    
 }

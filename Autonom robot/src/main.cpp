@@ -172,7 +172,7 @@ void charge() // Simulates a charging state for the vehicle
   display.println("Charging: " + String(sensors.battery_percent)); // Print battery during charging to display.
   motors.setSpeeds(0,0);
 
-  sensors.battery_percent += (millis() - lastBatteryChargeTime)*0.1; // Simulate battery charging
+  sensors.battery_percent += (millis() - lastBatteryChargeTime)*0.01; // Simulate battery charging
   if(sensors.battery_percent >= 85) {
     sensors.battery_percent = 85; // Cap battery percentage at 85%
     current_state = runningState::DRIVING; // Switch back to driving state
