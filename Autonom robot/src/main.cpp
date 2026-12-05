@@ -88,19 +88,17 @@ void drive() // Case when the vehicle is free to drive.
   accumLineError += sensors.distance_from_line*(lineErrorMillis - lastLineErrorMillis);
 
 
-  uint32_t x = lineErrorMillis - lastLineErrorMillis;
 
-  Serial.println("Dette trekkes fra batteri: " + String(global_speed * x * 0.000002) + "fordi; speed: " + String(global_speed) + ", time elapsed: " + String(x) + ", battery percent: " + String(sensors.battery_percent)); // Debug
-  Serial.println("speed: " + String(global_speed) + ", time elapsed: " + String(x) + ", battery percent: " + String(sensors.battery_percent)); // Debug
+  //Serial.println("Dette trekkes fra batteri: " + String(global_speed * x * 0.000002) + "fordi; speed: " + String(global_speed) + ", time elapsed: " + String(x) + ", battery percent: " + String(sensors.battery_percent)); // Debug
+  //Serial.println("speed: " + String(global_speed) + ", time elapsed: " + String(x) + ", battery percent: " + String(sensors.battery_percent)); // Debug
 
   if (millis()-lastBatteryCheck > 1000)
   {
-    lastBatteryCheck = millis();
-
-    if(sensors.simulateBatteryDrain(global_speed, lineErrorMillis - lastLineErrorMillis)) {
+    if(sensors.simulateBatteryDrain(global_speed, millis() - lastBatteryCheck)) {
       lastBatteryChargeTime = millis();
       current_state = runningState::CHARGING;
     }
+    lastBatteryCheck = millis();
   }
 
   lastLineErrorMillis = lineErrorMillis;
@@ -112,13 +110,13 @@ void drive() // Case when the vehicle is free to drive.
   int right_speed = constrain(global_speed - correction, 0, 400);
   motors.setSpeeds(left_speed, right_speed);
 
-  display.println("Battery: " + String(sensors.battery_percent));
+  display.println("Battery: " + String(sensors.battery_percent) + "%");
 }
 
 void setSpeed() // Sets the global speed based on the distance from objects in front.
 {
   global_speed = (max_speed/(2*sensors.number_dist_steps))*sensors.proximity_forward;
-  Serial.println("max speed: " + String(max_speed) + "number_dist_steps: " + String(sensors.number_dist_steps) + "Proximity_forward: " + String(sensors.proximity_forward)); // Debug
+  //Serial.println("max speed: " + String(max_speed) + "number_dist_steps: " + String(sensors.number_dist_steps) + "Proximity_forward: " + String(sensors.proximity_forward)); // Debug
 
 }
 
