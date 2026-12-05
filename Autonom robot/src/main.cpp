@@ -40,17 +40,20 @@ void loop() {
   }
 
   Serial.println("Proximity Forward: " + String(sensors.proximity_forward) + ", Distance from Line: "  + String(sensors.distance_from_line) + ", Battery Percent: " + String(sensors.battery_percent)); // Debug
-  if (sensors.proximity_forward <= 4 || manualStop) // Chooses stopped case if collision imminent. Also stops if manualStop = true. Otherwise continues as ordinary.
+  
+  if (current_state == runningState::DRIVING || current_state == runningState::STOPPED)
   {
-    current_state = runningState::STOPPED;
-    lastStopIterationMillis = millis();
-    stopStartTime = millis();
-  } 
-  else 
-  {
-    current_state = runningState::DRIVING;
+    if (sensors.proximity_forward <= 4 || manualStop) // Chooses stopped case if collision imminent. Also stops if manualStop = true. Otherwise continues as ordinary.
+    {
+      current_state = runningState::STOPPED;
+      lastStopIterationMillis = millis();
+      stopStartTime = millis();
+    } 
+    else
+    {
+      current_state = runningState::DRIVING;
+    }
   }
-
 
   // Switch statement with case functions for readability and easy prototyping.
   switch (current_state)
@@ -166,7 +169,7 @@ void charge() // Simulates a charging state for the vehicle
 {
   display.println("Charging: " + String(sensors.battery_percent)); // Print battery during charging to display.
   motors.setSpeeds(0,0);
-  
+
   sensors.battery_percent += (millis() - lastBatteryChargeTime)*0.1; // Simulate battery charging
   if(sensors.battery_percent >= 100) {
     sensors.battery_percent = 100; // Cap battery percentage at 100%
