@@ -30,7 +30,7 @@ void loop() {
     }
   }
 
-  Serial.println("Proximity Forward: " + String(sensors.proximity_forward) + ", Distance from Line: " + String(sensors.distance_from_line) + ", Battery Percent: " + String(sensors.battery_percent)); // Debug
+  Serial.println("Proximity Forward: " + String(sensors.proximity_forward) + ", Distance from Line: "  + String(sensors.distance_from_line) + ", Battery Percent: " + String(sensors.battery_percent)); // Debug
   if (sensors.proximity_forward <= 4 || manualStop) // Chooses stopped case if collision imminent. Also stops if manualStop = true. Otherwise continues as ordinary.
   {
     current_state = runningState::STOPPED;
