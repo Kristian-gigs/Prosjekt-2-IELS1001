@@ -18,7 +18,8 @@ enum class runningState { DRIVING, STOPPED, CHARGING};
 
 // Object initializations
 FastIntegerEMA distanceFilter; // Exponential moving average object. Used for RAM efficiency.
-Zumo32U4ButtonA btnA;
+Zumo32U4ButtonA btnA; // Btn for start and stop.
+Zumo32U4ButtonB btnB; // Switch info on screen.
 Sensors sensors;
 Zumo32U4Motors motors;
 // PololuSH1106 display(1, 30, 0, 17, 13); // Out of commision due to lack of display
@@ -37,11 +38,11 @@ uint32_t lastBatteryChargeTime;
 uint32_t lastStopIterationMillis;
 uint32_t stopStartTime = 0; // For manualstop
 
-short max_speed = 400;
+short max_speed = 350;
 short global_speed = 0;
 
 bool manualStop = false; // Bool for manualstop state
-
+bool showSpeed = true;
 
 // Function declarations
 void drive();
