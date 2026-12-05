@@ -6,6 +6,7 @@ runningState current_state = runningState::STOPPED; // For choosing which state 
 
 void setup() {
   sensors.init();
+  display.init();
 
   btnA.waitForButton();
   sensors.calibrateLineSensor(motors);
@@ -110,6 +111,8 @@ void drive() // Case when the vehicle is free to drive.
   int left_speed = constrain(global_speed + correction, 0, 400);
   int right_speed = constrain(global_speed - correction, 0, 400);
   motors.setSpeeds(left_speed, right_speed);
+
+  display.println("Battery: " + String(sensors.battery_percent));
 }
 
 void setSpeed() // Sets the global speed based on the distance from objects in front.
@@ -152,3 +155,18 @@ void charge() // Simulates a charging state for the vehicle
   lastBatteryChargeTime = millis();
 }
 
+// Wrapper for Serial. Used because of lack of display for Zumo vehicle.
+  void Display::init(){
+    Serial.begin(9600);
+  }
+
+  void Display::println(String str)
+  {
+    Serial.println(str);
+  }
+
+  void Display::clear()
+  {}
+
+  void Display::gotoXY(int x, int y)
+  {}

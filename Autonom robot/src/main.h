@@ -4,6 +4,16 @@
 #include <PololuOLED.h>
 #include "Sensors.h"
 
+// For using the serial when screen is missing, so that the display object prints to serial instead. // Prototyping
+class Display {
+  public:
+    void init();
+
+    void println(String str);
+    void clear();
+    void gotoXY(int x, int y);
+};
+
 enum class runningState { DRIVING, STOPPED, CHARGING};
 
 // Object initializations
@@ -11,8 +21,8 @@ FastIntegerEMA distanceFilter; // Exponential moving average object. Used for RA
 Zumo32U4ButtonA btnA;
 Sensors sensors;
 Zumo32U4Motors motors;
-PololuSH1106 display(1, 30, 0, 17, 13);
-
+// PololuSH1106 display(1, 30, 0, 17, 13); // Out of commision due to lack of display
+Display display;
 
 // PID vars
 short lineError;
