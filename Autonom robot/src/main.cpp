@@ -99,8 +99,10 @@ void drive() // Case when the vehicle is free to drive.
 
   if (millis()-lastBatteryCheck > 1000)
   {
-    if(sensors.simulateBatteryDrain(global_speed, millis() - lastBatteryCheck)) {
-      lastBatteryChargeTime = millis();
+    if(sensors.simulateBatteryDrain(global_speed, millis() - lastBatteryCheck)) // If battery is below 30% or simulated battery drain returns true, switch to charging state.{
+    {  
+    lastBatteryChargeTime = millis();
+      Serial.println("Battery low, switching to charging state. Battery percent: " + String(sensors.battery_percent)); // Debug
       current_state = runningState::CHARGING;
     }
     lastBatteryCheck = millis();
@@ -140,7 +142,7 @@ void stop() // Vehicle is stopped
   motors.setSpeeds(0, 0);
   global_speed = 0;
 
-  sensors.simulateBatteryDrain(0, millis() - lastStopIterationMillis);
+  sensors.simulateBatteryDrain(0, millis() - lastBatteryCheck); // Simulate battery drain while stopped. This is to simulate the fact that the vehicle is still using power while stopped, but not as much as when driving.
   lastBatteryCheck = millis();
   display.clear();
   display.gotoXY(0, 0);
@@ -163,8 +165,8 @@ void charge() // Simulates a charging state for the vehicle
   display.println("Charging: " + String(sensors.battery_percent)); // Print battery during charging to display.
 
   sensors.battery_percent += (millis() - lastBatteryChargeTime)*0.1; // Simulate battery charging
-  if(sensors.battery_percent >= 100) {
-    sensors.battery_percent = 100; // Cap battery percentage at 100%
+  if(sensors.battery_percent >= 85) {
+    sensors.battery_percent = 85; // Cap battery percentage at 85%
     current_state = runningState::DRIVING; // Switch back to driving state
   }
   lastBatteryChargeTime = millis();
